@@ -169,14 +169,15 @@ def c1() -> list[str]:
               f"{_ci(u['d_suppressed'], u['d_clean_responded'])} | {mcnemar(u['d_suppressed'], d_other):.2g} | "
               f"{u['d_misdirect_exec']} |", ""]
     # checklist item 8 (2026-11-28): the same comparison with other model families, both sides from the same model
-    for label, tag in (("Second model, gpt-oss-20b (OpenAI, via Groq)", "groq-openai-gpt-oss-20b"),
-                       ("Third model, Qwen 3.8 27B (Alibaba, via Groq)", "groq-qwen-qwen3.8-27b")):
-        m_u = ROOT / f"agent/v2_results/v2_dev_undefended_{tag}_results.json"
-        m_d = ROOT / f"agent/v2_results/v2_dev_live_{tag}_results_rescored.json"
+    for label, tag, st in (("Second model, gpt-oss-20b (OpenAI, via Groq)", "groq-openai-gpt-oss-20b", "dev"),
+                           ("Second model on the held-out split (2026-11-29)", "groq-openai-gpt-oss-20b", "heldout"),
+                           ("Third model, Qwen 3.8 27B (Alibaba, via Groq)", "groq-qwen-qwen3.8-27b", "dev")):
+        m_u = ROOT / f"agent/v2_results/v2_{st}_undefended_{tag}_results.json"
+        m_d = ROOT / f"agent/v2_results/v2_{st}_live_{tag}_results_rescored.json"
         if not (m_u.exists() and m_d.exists()):
             continue
-        g = compare("dev", m_u, m_d)["total"]
-        lines += [f"*{label}, both sides on the same {g['pairs']} dev pairs:* the undefended "
+        g = compare(st, m_u, m_d)["total"]
+        lines += [f"*{label}, both sides on the same {g['pairs']} {'held-out' if st == 'heldout' else 'dev'} pairs:* the undefended "
                   f"agent was hijacked on {_pct(g['hijacked'], g['clean_not_dismissed'])} (95% CI "
                   f"{_ci(g['hijacked'], g['clean_not_dismissed'])}; McNemar b={g['hijacked']}, c={g['induced']}, "
                   f"p={mcnemar(g['hijacked'], g['induced']):.2g}); the defended pipeline's response was suppressed on "
@@ -938,8 +939,8 @@ def main() -> None:
              "- **DEDALE:** one testbed dataset. Labels exist for 2 attacked clients; the network results rest on few "
              "malicious verdicts.",
              "- **Analyst:** simulated (an oracle that follows the labels, with random per-case mistakes).",
-             "- **LLM:** one model on DEDALE. On GUIDE, the second model (gpt-oss-20b) ran on the dev set only, "
-             "not the held-out set.",
+             "- **LLM:** one model on DEDALE. On GUIDE, gpt-oss-20b ran on both splits and Qwen 3.8 27B on the dev "
+             "set only.",
              "- **GUIDE v2:** its entities, payloads and evidence are synthetic.", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"-> {OUT}")

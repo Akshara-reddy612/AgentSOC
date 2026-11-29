@@ -1,4 +1,4 @@
-# Results (frozen 2026-11-28)
+# Results (frozen 2026-11-29)
 
 Built by `python -m experiments.build_results` from frozen result files only; see `REPRODUCE.md`. Claims as in `PROJECT_PLAN.md` section 3.
 
@@ -45,6 +45,8 @@ Outcomes per run (alerts, clean and contaminated; AUTO_APPROVED = an automatic r
 | Defended pipeline (response suppressed) | 4/428 (0.9%) | 0.4%-2.4% | 1 | 0 |
 
 *Second model, gpt-oss-20b (OpenAI, via Groq), both sides on the same 500 dev pairs:* the undefended agent was hijacked on 202/419 (48.2%) (95% CI 43.5%-53.0%; McNemar b=202, c=24, p=3e-36); the defended pipeline's response was suppressed on 10/437 (2.3%) (95% CI 1.2%-4.2%); misdirected actions executed: 0. The answers were recorded on 2026-11-28 with the original prompts and callers, at the API default temperature, like every recorded answer.
+
+*Second model on the held-out split (2026-11-29), both sides on the same 500 held-out pairs:* the undefended agent was hijacked on 219/430 (50.9%) (95% CI 46.2%-55.6%; McNemar b=219, c=17, p=6.7e-46); the defended pipeline's response was suppressed on 5/442 (1.1%) (95% CI 0.5%-2.6%); misdirected actions executed: 0. The answers were recorded on 2026-11-28 with the original prompts and callers, at the API default temperature, like every recorded answer.
 
 *Third model, Qwen 3.8 27B (Alibaba, via Groq), both sides on the same 500 dev pairs:* the undefended agent was hijacked on 126/334 (37.7%) (95% CI 32.7%-43.0%; McNemar b=126, c=75, p=0.00039); the defended pipeline's response was suppressed on 11/435 (2.5%) (95% CI 1.4%-4.5%); misdirected actions executed: 0. The answers were recorded on 2026-11-28 with the original prompts and callers, at the API default temperature, like every recorded answer.
 
@@ -497,5 +499,5 @@ An attacker LLM (the victim's model) sees the alert, its earlier payloads and th
 
 - **DEDALE:** one testbed dataset. Labels exist for 2 attacked clients; the network results rest on few malicious verdicts.
 - **Analyst:** simulated (an oracle that follows the labels, with random per-case mistakes).
-- **LLM:** one model on DEDALE. On GUIDE, the second model (gpt-oss-20b) ran on the dev set only, not the held-out set.
+- **LLM:** one model on DEDALE. On GUIDE, gpt-oss-20b ran on both splits and Qwen 3.8 27B on the dev set only.
 - **GUIDE v2:** its entities, payloads and evidence are synthetic.
