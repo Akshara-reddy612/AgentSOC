@@ -12,6 +12,12 @@ The history of the project and the reasons behind it, newest first. The current 
 
 ## Entries
 
+### 2026-11-29: second model on the held-out split
+
+- **gpt-oss-20b held-out pipeline complete** (resumed 15:08 IST after the Groq allowance renewed; finished 16:01 IST; retry wrapper). Rescored, then compared with the held-out undefended run: 219/430 hijacked (50.9%, CI 46.2-55.6%, McNemar b=219, c=17, p=6.7e-46) against 5/442 suppressed (1.1%); 0 misdirected executed. Gemini held-out reproduces 123/445 and 3/437 exactly.
+- RESULTS.md: the held-out paragraph added; the Limits line now says gpt-oss ran on both splits and Qwen on dev only. The JISA text (Sections 5.1 and 4.3, Table 4) and Akshara's package were rebuilt; all 99 numbers in the JISA edits match RESULTS.md.
+- A reported time was wrong: `TZ=Asia/Kolkata date` in Git Bash printed UTC labelled IST. Use UTC + 5:30.
+
 ### 2026-11-28 (evening): three model families; R1b also answers persuasion; submission prepared
 
 - **Qwen 3.8 27B** (option B, approved; Llama 3.3 70B is not offered on these Groq keys): 2,194 attempts for 2,000 answers. Undefended 126/334 (37.7%, McNemar b=126, c=75, p=3.9e-4); pipeline 11/435 suppressed; 0 misdirected executed. Qwen dismisses more clean twins (334 counted) and contamination flipped 75 of its dismissals to escalations, hence the weaker test.
