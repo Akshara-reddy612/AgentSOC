@@ -245,6 +245,8 @@ $env:HF_HUB_OFFLINE = "1"                                               # PowerS
 
 ## Next steps (in order)
 
+**2026-11-29: revision kit.** `docs/REVISION_KIT.md` lists the comments JISA reviewers are likely to make, the answer to each and where its evidence is, the procedures and costs for any extra work, the open Gemini full-500 run and how to finish it, and the number check to run before anything goes back to the journal. Read it first when the reviews arrive.
+
 **2026-11-28 (user): JCST is paused; the work is on the project itself, with results kept in the repository and not added to the manuscript.**
 - **B1 complete (2026-11-27 18:58 UTC):** three repeats of the undefended prompt at temperature 0.7 on the first 150 dev pairs: hijacked 38/127, 37/129, 36/129 (mean 28.8%, sd 1.0 point, range 27.9-29.9%). The recorded default-sampling run gives 36/128 (28.1%) on the same pairs. Result files committed in `agent/v2_results/`. Not in the manuscript (JCST paused).
 - **JCST (user, 2026-11-28 later: "make the journal better as well"):** B1 is in `RESULTS.md` (rebuilt; only the date line and the B1 paragraph changed). The change list for the authors is `paper/tandf/NEW_RESULTS_FOR_JCST.md` (git-ignored): where each new result changes the JCST text (limitation (3), Section 4.3 = rewrite passage 16, Table 1, limitations (2), (4), (7)). It holds no new wording, because the authors are rewriting the text themselves for the Turnitin AI score.

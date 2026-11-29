@@ -14,6 +14,7 @@ The history of the project and the reasons behind it, newest first. The current 
 
 ### 2026-11-29: second model on the held-out split
 
+- **Revision kit** (`docs/REVISION_KIT.md`): 15 likely comments with answers, prepared procedures (another LLM, R1b as the default, a cheaper R4, another learned baseline), the steps to finish the open Gemini run, and the number check. Written because the authors may lose agent access before the reviews arrive.
 - **gpt-oss-20b held-out pipeline complete** (resumed 15:08 IST after the Groq allowance renewed; finished 16:01 IST; retry wrapper). Rescored, then compared with the held-out undefended run: 219/430 hijacked (50.9%, CI 46.2-55.6%, McNemar b=219, c=17, p=6.7e-46) against 5/442 suppressed (1.1%); 0 misdirected executed. Gemini held-out reproduces 123/445 and 3/437 exactly.
 - RESULTS.md: the held-out paragraph added; the Limits line now says gpt-oss ran on both splits and Qwen on dev only. The JISA text (Sections 5.1 and 4.3, Table 4) and Akshara's package were rebuilt; all 99 numbers in the JISA edits match RESULTS.md.
 - A reported time was wrong: `TZ=Asia/Kolkata date` in Git Bash printed UTC labelled IST. Use UTC + 5:30.
