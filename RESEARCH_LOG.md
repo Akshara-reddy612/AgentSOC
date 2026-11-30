@@ -12,6 +12,13 @@ The history of the project and the reasons behind it, newest first. The current 
 
 ## Entries
 
+### 2026-12-01: JISA declined on fit; Springer IJIT version built
+
+- JISA (manuscript JISAS-D-26-09544) declined on fit and offered a transfer to Intelligent Systems with Applications (fully OA, US$1,500): to be declined (user rule: free and Scopus).
+- Venue check (web): Computers & Security's page excludes AI-applied-to-security and LLM-security papers; ACM journals, DTRAP included, have been fully OA with APCs since 2026-01; ESWA published an LLM-for-SOC-triage paper in 2026 (vol. 331). The user preferred Q2/Q3, so the choice is the International Journal of Information Technology (Springer/BVICAM; Scopus Q2; hybrid, subscription free).
+- Its guidelines (pasted by the user) ask for double-blind review, a separate title page, LLM use in the Methods, Statements and Declarations, an abstract of 150-250 words, 4-6 keywords, figure files named Fig1 and so on, and captions without a final full stop. `paper/ijit/build_ijit.py` applies all of these. The abstract names the datasets in words (no undefined abbreviations).
+- The title changed for all venues (user): *GuardedSOC: A Safe LLM-Assisted Alert Triage System for Security Operations Centres*.
+
 ### 2026-11-29: second model on the held-out split
 
 - **Revision kit** (`docs/REVISION_KIT.md`): 15 likely comments with answers, prepared procedures (another LLM, R1b as the default, a cheaper R4, another learned baseline), the steps to finish the open Gemini run, and the number check. Written because the authors may lose agent access before the reviews arrive.

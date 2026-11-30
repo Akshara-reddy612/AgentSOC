@@ -245,6 +245,8 @@ $env:HF_HUB_OFFLINE = "1"                                               # PowerS
 
 ## Next steps (in order)
 
+**2026-12-01: JISA declined on fit** (transfer offer to Intelligent Systems with Applications: US$1,500 APC, to be declined). Security journals now send LLM-security papers to AI venues (Computers & Security says so explicitly). **New target: International Journal of Information Technology (Springer, Scopus Q2, subscription route free, double-blind).** New title: *GuardedSOC: A Safe LLM-Assisted Alert Triage System for Security Operations Centres*. Private build `paper/ijit/build_ijit.py`, which reuses the JISA content edits. It produces an anonymous manuscript (23 pages), a separate title page, the AI use in Methods 4.4, figures Fig1-Fig6, and the package `paper/ijit/GuardedSOC_IJIT_For_Akshara.zip`, backed up to `D:gentsoc_data\paper_private\ijit\`. Fallbacks: JCVHT (Springer, Q2), then ESWA (Elsevier, Q1).
+
 **2026-11-29: revision kit.** `docs/REVISION_KIT.md` lists the comments JISA reviewers are likely to make, the answer to each and where its evidence is, the procedures and costs for any extra work, the open Gemini full-500 run and how to finish it, and the number check to run before anything goes back to the journal. Read it first when the reviews arrive.
 
 **2026-11-28 (user): JCST is paused; the work is on the project itself, with results kept in the repository and not added to the manuscript.**
