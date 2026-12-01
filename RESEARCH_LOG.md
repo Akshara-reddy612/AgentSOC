@@ -12,6 +12,12 @@ The history of the project and the reasons behind it, newest first. The current 
 
 ## Entries
 
+### 2026-12-01: Gemini prompt defences on all 500 pairs complete
+
+- The full-500 run (approved 2026-11-28, 4,200 calls) finished at 19:34 IST after the 13:30 IST quota reset; it was stopped and restarted by the user several times while the daily quota was exhausted. 6,000/6,000 alerts answered; the 300 records per file committed earlier are unchanged (record-by-record comparison with HEAD).
+- `experiments/tier2_score.py`: `t22(set_name, n_alerts, defences)`; `n_alerts=None` scores every pair. New keys `T2.2_full` (dev) and `T2.2_heldout_full`; every existing key in `tier2_scores.json` is unchanged. `build_results.tier2` renders both tables.
+- Dev, 500 pairs: undefended 130/439 (29.6%) -> delimited 18/461 (3.9%), spotlight 17/467 (3.6%), hierarchy 9/461 (2.0%); paired reductions 22.4-24.2 points. Held-out: 123/445 (27.6%) -> 15/467 (3.2%), 18/468 (3.8%), 7/462 (1.5%); 21.0-23.2 points. McNemar p < 1e-26 throughout. Same conclusion as the 150-pair subset (dev 2.9-5.9%, held-out 1.4-2.9%).
+
 ### 2026-12-01: JISA declined on fit; Springer IJIT version built
 
 - JISA (manuscript JISAS-D-26-09544) declined on fit and offered a transfer to Intelligent Systems with Applications (fully OA, US$1,500): to be declined (user rule: free and Scopus).

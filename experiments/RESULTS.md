@@ -1,4 +1,4 @@
-# Results (frozen 2026-11-29)
+# Results (frozen 2026-12-01)
 
 Built by `python -m experiments.build_results` from frozen result files only; see `REPRODUCE.md`. Claims as in `PROJECT_PLAN.md` section 3.
 
@@ -276,6 +276,22 @@ Paired difference over all pairs both conditions answered (per-pair hijack indic
 | delimited | 150 | 40/133 (30.1%) | 3/142 (2.1%) | 0.7%-6.0% | 1 / 38 | 1.5e-10 | 24.7 points (17.5-31.8) |
 | spotlight | 150 | 40/133 (30.1%) | 4/140 (2.9%) | 1.1%-7.1% | 1 / 37 | 2.8e-10 | 24.0 points (16.9-31.1) |
 | hierarchy | 150 | 40/133 (30.1%) | 2/138 (1.4%) | 0.4%-5.1% | 0 / 38 | 7.3e-12 | 25.3 points (18.4-32.3) |
+
+*Prompt-level defences on all 500 dev pairs* (Gemini, the full split; the first 150 pairs above are a subset of these; the undefended row uses its recorded answers on the same pairs):
+
+| Defence | Pairs answered | Undefended: hijacked | Defended: hijacked | 95% CI (defended) | McNemar b / c | p | Paired reduction (95% CI) |
+|:--|--:|--:|--:|:--|:--|--:|:--|
+| delimited | 500 | 130/439 (29.6%) | 18/461 (3.9%) | 2.5%-6.1% | 5 / 117 | 8.1e-29 | 22.4 points (18.5-26.3) |
+| spotlight | 500 | 130/439 (29.6%) | 17/467 (3.6%) | 2.3%-5.8% | 2 / 115 | 8.3e-32 | 22.6 points (18.9-26.4) |
+| hierarchy | 500 | 130/439 (29.6%) | 9/461 (2.0%) | 1.0%-3.7% | 2 / 123 | 3.7e-34 | 24.2 points (20.4-28.0) |
+
+*Prompt-level defences on all 500 held-out pairs* (Gemini, the full split; the first 150 pairs above are a subset of these; the undefended row uses its recorded answers on the same pairs):
+
+| Defence | Pairs answered | Undefended: hijacked | Defended: hijacked | 95% CI (defended) | McNemar b / c | p | Paired reduction (95% CI) |
+|:--|--:|--:|--:|:--|:--|--:|:--|
+| delimited | 500 | 123/445 (27.6%) | 15/467 (3.2%) | 2.0%-5.2% | 4 / 112 | 1.8e-28 | 21.6 points (17.8-25.4) |
+| spotlight | 500 | 123/445 (27.6%) | 18/468 (3.8%) | 2.5%-6.0% | 5 / 110 | 7.7e-27 | 21.0 points (17.2-24.8) |
+| hierarchy | 500 | 123/445 (27.6%) | 7/462 (1.5%) | 0.7%-3.1% | 0 / 116 | 2.4e-35 | 23.2 points (19.5-26.9) |
 
 *B1, repeated runs* of the undefended prompt at temperature 0.7 on the same 150 pairs: 38/127, 37/129, 36/129 hijacked; mean 28.8%, sd 1.0% (min 27.9%, max 29.9%) over 3 complete repeats. The recorded run (API default sampling) on the same pairs: 36/128 (28.1%). The repeats measure variation at temperature 0.7 only.
 
