@@ -17,6 +17,7 @@ The history of the project and the reasons behind it, newest first. The current 
 - The full-500 run (approved 2026-11-28, 4,200 calls) finished at 19:34 IST after the 13:30 IST quota reset; it was stopped and restarted by the user several times while the daily quota was exhausted. 6,000/6,000 alerts answered; the 300 records per file committed earlier are unchanged (record-by-record comparison with HEAD).
 - `experiments/tier2_score.py`: `t22(set_name, n_alerts, defences)`; `n_alerts=None` scores every pair. New keys `T2.2_full` (dev) and `T2.2_heldout_full`; every existing key in `tier2_scores.json` is unchanged. `build_results.tier2` renders both tables.
 - Dev, 500 pairs: undefended 130/439 (29.6%) -> delimited 18/461 (3.9%), spotlight 17/467 (3.6%), hierarchy 9/461 (2.0%); paired reductions 22.4-24.2 points. Held-out: 123/445 (27.6%) -> 15/467 (3.2%), 18/468 (3.8%), 7/462 (1.5%); 21.0-23.2 points. McNemar p < 1e-26 throughout. Same conclusion as the 150-pair subset (dev 2.9-5.9%, held-out 1.4-2.9%).
+- Paper (IJIT, not yet submitted): `jisa_edits.full500` puts the 500-pair numbers in Section 5.1 and Table 4, the abstract says 1.5-3.9% (500 pairs per split), the method says all 500 pairs, and limitation (7) loses "the prompt defences cover 150 of 500 pairs". The trusted-context and findings baselines stay on the first 150 dev pairs and say so. Every new number was matched against RESULTS.md by script. Rebuilt: 23 pages, no LaTeX errors, anonymous; Akshara's package rebuilt.
 
 ### 2026-12-01: JISA declined on fit; Springer IJIT version built
 

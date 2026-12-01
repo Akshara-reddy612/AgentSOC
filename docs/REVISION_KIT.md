@@ -39,8 +39,8 @@ must come from there as well (`python -m experiments.build_results`).
 ## 2. Open at the time of writing
 
 - **Gemini prompt defences on all 500 pairs per split.** COMPLETE 2026-12-01 (6,000/6,000; log
-  `logs/live_queue_20261128_full500.txt`). Steps 1, 2 and 4 are done (keys `T2.2_full`, `T2.2_heldout_full`); step 3 (the
-  paper) is open. The original steps:
+  `logs/live_queue_20261128_full500.txt`). All steps are done (keys `T2.2_full`, `T2.2_heldout_full`); the IJIT text carries the 500-pair numbers
+  (built before submission). The original steps:
   1. Score all 500 pairs, not just the first 150. `experiments/tier2_score.py` uses `N_ALERTS = 300`; add a
      full-500 variant (key `T2.2_full`) rather than changing the 150-pair numbers the paper reports.
   2. Add a RESULTS.md row (`build_results.tier2`).
