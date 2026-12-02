@@ -26,7 +26,7 @@ must come from there as well (`python -m experiments.build_results`).
 | 4 | "The analyst is simulated." | Limitation (2). Misses (5%, 20%), false alarms (5%), per-case and host-wide persuasion, 6 seeds. Corroborated learning removes the host-wide persuasion effect (48 to 72 of 72 cases). | A small user study is out of scope; say so. |
 | 5 | "The LLM adds nothing on DEDALE; why keep it?" | Section 6, "Why keep the LLM?". This is reported as a finding, not hidden: the rule caps what the model can cost. | None. |
 | 6 | "GUIDE payloads are synthetic." | E1 puts payloads in real DEDALE command lines. Section 5.1 has the adaptive attacker (rewritten to evade ERA) and the optimized attacker (an LLM searching up to six rounds). | More optimized-attacker rounds: `experiments/a4_optimized.py` (live calls; needs a budget). |
-| 7 | "Prompt-defence baselines use only 150 pairs." | 150 pairs per split (dev and held-out), both significant. | **Being run now on all 500 pairs per split** (section 2). |
+| 7 | "Prompt-defence baselines use only 150 pairs." | 150 pairs per split (dev and held-out), both significant. | **Done (2026-12-01): all 500 pairs per split**, RESULTS.md ("Prompt-level defences on all 500 ... pairs"). Dev 29.6% -> 2.0-3.9%, held-out 27.6% -> 1.5-3.8%; the conclusion is unchanged. |
 | 8 | "Corroborated learning (R1b) costs 30% more reviews. Is it practical? Why is it not the default?" | Section 5.5, Table 8. R1b cost: 44.4 vs 34.1 reviews/day on clean traffic, similar to cross-host unlearning (45.2), which catches less (58/72). M = 1 was tested: it loses a case and saves nothing. | Make R1b the default: section 3b. |
 | 9 | "Training-week poisoning is unmitigated." | R4 restores 67/72 at 92.5 reviews/day; stated as the costly answer. | A cheaper R4 (only lineage patterns, or a two-host threshold per detector): section 3c, offline. |
 | 10 | "Stronger learned baselines than a threshold." | MemStream (a published learned memory): 2/72 attack cases at the gated store's workload, against 72/72. | Isolation Forest or an autoencoder on the same features: section 3d, offline. |
@@ -38,8 +38,9 @@ must come from there as well (`python -m experiments.build_results`).
 
 ## 2. Open at the time of writing
 
-- **Gemini prompt defences on all 500 pairs per split.** A retry wrapper is running, and the logs are in
-  `logs/live_queue_20261128_full500.txt`. When it is complete:
+- **Gemini prompt defences on all 500 pairs per split.** COMPLETE 2026-12-01 (6,000/6,000; log
+  `logs/live_queue_20261128_full500.txt`). All steps are done (keys `T2.2_full`, `T2.2_heldout_full`); the IJIT text carries the 500-pair numbers
+  (built before submission). The original steps:
   1. Score all 500 pairs, not just the first 150. `experiments/tier2_score.py` uses `N_ALERTS = 300`; add a
      full-500 variant (key `T2.2_full`) rather than changing the 150-pair numbers the paper reports.
   2. Add a RESULTS.md row (`build_results.tier2`).
